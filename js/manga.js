@@ -3,9 +3,11 @@ const output = document.getElementById("output")
 
 async function getManga() {
     try {
-      const response = await fetch(`${BASE_URL_API}/top/manga`)
-      const manga = await response.json();
-      console.log(manga.data);
+        const response = await fetch(`${BASE_URL_API}/top/manga`)
+        const manga = await response.json();
+        console.log(manga.data);
+
+        renderManga(manga.data)
     } catch (err) {
         console.log("GAGAL FETCHING DATA MANGA:", err)
     }
@@ -20,12 +22,20 @@ function renderManga(manga) {
     }
 
     output.innerHTML = "";
-    manga.forEach((item) => {
+    manga.forEach((manga) => {
         const title = manga.title;
         const mangaId = manga.mal_id;
-        const images = manga.images.webp.small_image_url;
+        const images = manga.images.webp.image_url;
         const mangaCard = `
-        <div></div>
-        `
+<a href="/detail/${mangaId}">
+  <div>
+    <img src="${images}" alt="${title}" />
+    <div>
+      <h3>${title}</h3>
+    </div>
+  </div>
+</a>
+`
+        output.innerHTML += mangaCard;
     })
 }
